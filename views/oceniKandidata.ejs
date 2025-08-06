@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocenjivanje kandidata</title>
+</head>
+<body>
+<h1>Ocenjivanje kandidata: <%= kandidat.username %></h1>
+
+<form action="/oceniKandidata/<%= kandidat.id %>" method="POST">
+    <label for="experience">Experience:</label>
+    <select name="experience" id="experience" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+    </select>
+
+    <label for="education">Education:</label>
+    <select name="education" id="education" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+    </select>
+
+    <label for="skills">Skills:</label>
+    <select name="skills" id="skills" required>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+    </select>
+
+    <button type="submit">Sačuvaj ocene</button>
+</form>
+
+<a href="/prijave">Nazad na prijave</a>
+</body>
+</html>

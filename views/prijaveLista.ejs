@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregled Prijava</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Pregled Prijava</h1>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle" style="text-align: center">
+            <thead class="table-dark">
+            <tr>
+                <th>Korisnik</th>
+                <th>Email</th>
+                <th>Iskustvo</th>
+                <th>Obrazovanje</th>
+                <th>Veštine</th>
+                <th>Oceni</th>
+                <th>Status prijave</th>
+                <th>Komentar</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% prijave.forEach(prijava => { %>
+                <tr>
+                    <td><%= prijava.username %></td>
+                    <td><%= prijava.email %></td>
+                    <td><%= prijava.experience %></td>
+                    <td><%= prijava.education %></td>
+                    <td><%= prijava.skills %></td>
+                    <td>
+                        <a href="/konkurs/<%= konkursId %>/oceni/<%= prijava.user_id %>" class="btn btn-primary btn-sm">Oceni</a>
+                    </td>
+                    <td>
+                        <form action="/konkurs/<%= konkursId %>/status/<%= prijava.user_id %>" method="POST" class="d-inline">
+                            <select name="status" class="form-select form-select-sm mb-2">
+                                <option value="Prijavljen">Prijavljen</option>
+                                <option value="Pozvan na intervju">Pozvan na intervju</option>
+                                <option value="U užem izboru" <%= prijava.status === 'U užem izboru' ? 'selected' : '' %>>U užem izboru</option>
+                                <option value="Odbijen">Odbijen</option>
+                            </select>
+                            <div id="intervjuDatumContainer" class="mt-2" style="display: none;">
+                                <label for="intervjuDatum" class="form-label">Datum intervjua:</label>
+                                <input type="datetime-local" name="intervjuDatum" id="intervjuDatum" class="form-control form-control-sm">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm mt-2">Ažuriraj</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form action="/konkurs/<%= konkursId %>/user/<%= prijava.user_id %>/komentar" method="POST" class="d-inline">
+                            <textarea name="komentar" class="form-control form-control-sm mb-2" placeholder="Dodaj komentar"></textarea>
+                            <button type="submit" class="btn btn-primary btn-sm">Dodaj komentar</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <form action="/konkurs/<%= konkursId %>/rangiraj" method="POST" class="text-center mt-4">
+        <button type="submit" class="btn btn-dark btn-lg">Rangiraj kandidate</button>
+    </form>
+</div>
+
+
+<script>
+    const statusSelect = document.querySelector('select[name="status"]');
+    const intervjuDatumContainer = document.getElementById('intervjuDatumContainer');
+
+    statusSelect.addEventListener('change', (event) => {
+        if (event.target.value === 'Pozvan na intervju') {
+            intervjuDatumContainer.style.display = 'block';
+        } else {
+            intervjuDatumContainer.style.display = 'none';
+        }
+    });
+</script>
+</body>
+</html>

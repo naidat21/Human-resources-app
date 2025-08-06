@@ -1,0 +1,56 @@
+<h1>Lista konkursa</h1>
+
+<form method="GET" action="/konkursiLista">
+    <label for="filter">Status:</label>
+    <select name="filter" id="filter">
+        <option value="">Svi</option>
+        <option value="aktivan" <%= filter === 'aktivan' ? 'selected' : '' %>>Aktivni</option>
+        <option value="arhiviran" <%= filter === 'arhiviran' ? 'selected' : '' %>>Arhivirani</option>
+    </select>
+
+    <label for="search">Pretraga:</label>
+    <input type="text" id="search" name="search" value="<%= search || '' %>" />
+
+    <button type="submit">Filtriraj</button>
+</form>
+
+<table>
+<thead>
+<tr>
+    <th>Naziv</th>
+    <th>Opis</th>
+    <th>Pozicija</th>
+    <th>Kompanija</th>
+    <th>Rok prijave</th>
+    <th>Status</th>
+    <th>Akcije</th>
+</tr>
+</thead>
+<tbody>
+<% if (konkursi.length > 0) { %>
+    <% konkursi.forEach(konkurs => { %>
+        <tr>
+            <td><%= konkurs.naziv %></td>
+            <td><%= konkurs.opis %></td>
+            <td><%= konkurs.pozicija %></td>
+            <td><%= konkurs.kompanija %></td>
+            <td><%= new Date(konkurs.rok_prijave).toLocaleDateString('sr-RS') %></td>
+            <td><%= konkurs.aktivan ? 'Aktivan' : 'Arhiviran' %></td>
+            <td>
+                <% if (konkurs.aktivan) { %>
+                    <form action="/konkurs/arhiviraj/<%= konkurs.id %>" method="POST" style="display:inline;">
+                        <button type="submit">Arhiviraj</button>
+                    </form>
+                <% } else { %>
+                    <span>Arhiviran</span>
+                <% } %>
+            </td>
+        </tr>
+    <% }) %>
+<% } else { %>
+    <tr>
+        <td colspan="7">Nema konkursa za prikaz.</td>
+    </tr>
+<% } %>
+</tbody>
+</table>

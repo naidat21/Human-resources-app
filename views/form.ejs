@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreiraj Konkurs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h1 class="mb-4 text-center">Kreiraj Konkurs</h1>
+                    <form action="/konkurs" method="POST">
+                        <div class="mb-3">
+                            <label for="naziv" class="form-label">Naziv konkursa:</label>
+                            <input type="text" name="naziv" id="naziv" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="opis" class="form-label">Opis konkursa:</label>
+                            <textarea name="opis" id="opis" class="form-control" rows="4" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="rok_prijave" class="form-label">Rok prijave:</label>
+                            <input type="date" name="rok_prijave" id="rok_prijave" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pozicija" class="form-label">Pozicija:</label>
+                            <input type="text" name="pozicija" id="pozicija" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="kompanija" class="form-label">Kompanija:</label>
+                            <input type="text" name="kompanija" id="kompanija" class="form-control" required />
+                        </div>
+
+                        <h3 class="mt-4">Izaberite potrebna polja za prijavu:</h3>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input type="checkbox" name="potrebna_polja" value="cv" class="form-check-input" id="cv" />
+                                <label class="form-check-label" for="cv">CV</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" name="potrebna_polja" value="motivaciono_pismo" class="form-check-input" id="motivaciono_pismo" />
+                                <label class="form-check-label" for="motivaciono_pismo">Motivaciono pismo</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" name="potrebna_polja" value="certifikati" class="form-check-input" id="certifikati" />
+                                <label class="form-check-label" for="certifikati">Certifikati</label>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" name="potrebna_polja" value="portfolio" class="form-check-input" id="portfolio" />
+                                <label class="form-check-label" for="portfolio">Portfolio</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Kreiraj konkurs</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>

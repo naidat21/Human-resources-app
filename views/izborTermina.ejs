@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izbor termina intervjua</title>
+</head>
+<body>
+<h1>Izbor termina za intervju</h1>
+<form action="/konkurs/<%= konkursId %>/intervju/<%= userId %>" method="POST">
+    <label for="termin">Izaberite termin:</label>
+    <input type="datetime-local" id="termin" name="termin" required>
+    <button type="submit">Sačuvaj termin</button>
+</form>
+</body>
+</html>
